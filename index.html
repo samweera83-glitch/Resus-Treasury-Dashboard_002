@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" style="scroll-behavior: smooth;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resus Treasury Dashboard</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+    
+    <!-- PapaParse & Chart.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation (Optional, for aesthetics) -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="material-symbols-outlined icon-large text-gradient">domain</span>
+                <h2>Resus Energy</h2>
+            </div>
+            <nav>
+                <a href="#dashboard-top" class="active"><span class="material-symbols-outlined">dashboard</span> Dashboard</a>
+                <a href="#liquidity-section"><span class="material-symbols-outlined">account_balance</span> Liquidity</a>
+                <a href="#debt-section"><span class="material-symbols-outlined">payments</span> Debt Portfolio</a>
+                <a href="#reports-section"><span class="material-symbols-outlined">insights</span> Reports</a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="status-indicator">
+                    <span class="pulse-dot"></span>
+                    <span id="last-updated">Live Syncing...</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header id="dashboard-top">
+                <div>
+                    <h1>Treasury Dashboard</h1>
+                    <p class="subtitle" id="report-date">Fetching latest report date...</p>
+                </div>
+                <div class="header-actions">
+                    <button class="icon-btn" onclick="fetchData()"><span class="material-symbols-outlined">refresh</span></button>
+                    <div class="avatar">Admin</div>
+                </div>
+            </header>
+
+            <!-- KPIs -->
+            <section class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-icon liq-icon">
+                        <span class="material-symbols-outlined">account_balance_wallet</span>
+                    </div>
+                    <div class="kpi-info">
+                        <h3>Net Liquidity</h3>
+                        <h2 id="kpi-liquidity">LKR 0.00</h2>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon debt-icon">
+                        <span class="material-symbols-outlined">trending_down</span>
+                    </div>
+                    <div class="kpi-info">
+                        <h3>Short Term Debt</h3>
+                        <h2 id="kpi-debt">LKR 0.00</h2>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon rec-icon">
+                        <span class="material-symbols-outlined">receipt_long</span>
+                    </div>
+                    <div class="kpi-info">
+                        <h3>CEB Receivables</h3>
+                        <h2 id="kpi-receivables">LKR 0.00</h2>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon od-icon">
+                        <span class="material-symbols-outlined">credit_score</span>
+                    </div>
+                    <div class="kpi-info">
+                        <h3>Total Overdraft Used</h3>
+                        <h2 id="kpi-overdraft">LKR 0.00</h2>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Charts Section -->
+            <section class="charts-grid">
+                <!-- Liquidity Breakdown -->
+                <div class="chart-card" id="liquidity-section">
+                    <div class="card-header">
+                        <h3>Liquidity Components</h3>
+                        <span class="material-symbols-outlined">pie_chart</span>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="liquidityChart"></canvas>
+                    </div>
+                </div>
+                <!-- Debt / Overdraft Mix -->
+                <div class="chart-card" id="debt-section">
+                    <div class="card-header">
+                        <h3>Permanent Overdraft Utilization</h3>
+                        <span class="material-symbols-outlined">bar_chart</span>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="overdraftChart"></canvas>
+                    </div>
+                </div>
+                <!-- Debtor Age Analysis -->
+                <div class="chart-card span-2" id="reports-section">
+                    <div class="card-header">
+                        <h3>Debtor Analysis by Company</h3>
+                        <span class="material-symbols-outlined">analytics</span>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="debtorsChart"></canvas>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Data Tables (Optional extension) -->
+            <section class="tables-section hidden">
+                <!-- Can be populated dynamically if needed -->
+            </section>
+        </main>
+    </div>
+
+    <!-- Script loaded at end -->
+    <script src="script.js"></script>
+</body>
+</html>
